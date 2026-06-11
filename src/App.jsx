@@ -781,7 +781,7 @@ function BeforeAfter() {
           ))}
         </div>
       </div>
-      <div ref={wrapRef} className="relative h-[320px] w-full sm:h-[380px]">
+      <div ref={wrapRef} className="relative h-[420px] w-full sm:h-[540px]">
         <canvas
           ref={canvasRef}
           className="h-full w-full"
@@ -976,9 +976,12 @@ function Hero() {
 /* ------------------------------------------------------------------
    SECTION SHELL
 -------------------------------------------------------------------*/
-const Section = ({ id, children, className = "" }) => (
-  <section id={id} className={`relative mx-auto max-w-7xl scroll-mt-24 px-5 py-24 sm:px-8 sm:py-32 ${className}`}>
-    {children}
+const Section = ({ id, children, className = "", alt = false }) => (
+  <section
+    id={id}
+    className={`relative scroll-mt-24 ${alt ? "border-y border-[var(--hair)] bg-[var(--ink-2)]/70" : ""}`}
+  >
+    <div className={`mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-32 ${className}`}>{children}</div>
   </section>
 );
 
@@ -1228,7 +1231,7 @@ function ServiceCard({ service, delay }) {
 
 function Services() {
   return (
-    <Section id="services">
+    <Section id="services" alt>
       <SectionHead
         eyebrow="Engagements"
         title={<>Five ways to build <span className="serif-accent text-[var(--accent)]">the ecosystem.</span></>}
@@ -1251,7 +1254,7 @@ function Services() {
               <Calendar className="h-4 w-4" aria-hidden="true" /> Book a 20-minute call
             </Button>
             <Button as="a" href={URGENT_URL} target="_blank" rel="noopener" variant="ghost">
-              <Gauge className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" /> 90-min urgent session, €500
+              <Gauge className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" /> 90-min urgent session
             </Button>
           </div>
         </article>
@@ -1327,7 +1330,7 @@ function Personas() {
 -------------------------------------------------------------------*/
 function Impact() {
   return (
-    <Section id="proof">
+    <Section id="proof" alt>
       <SectionHead
         eyebrow="Impact"
         title={<>From anecdotal activity to <span className="serif-accent text-[var(--accent)]">measurable revenue.</span></>}
@@ -1531,7 +1534,7 @@ function Contact() {
     "w-full rounded-xl border border-[var(--hair)] bg-[var(--fill-1)] px-4 py-3 text-[15px] text-[var(--text)] placeholder:text-[var(--text-faint)] transition-colors focus:border-[var(--accent)]/60 focus:bg-[var(--fill-2)] focus:outline-none";
 
   return (
-    <Section id="contact">
+    <Section id="contact" alt>
       <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
         <div className="reveal">
           <Eyebrow>Contact</Eyebrow>
